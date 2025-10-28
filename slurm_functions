@@ -1,3 +1,5 @@
+alias sq='squeue -o "%.18i %.10P %.50j %.10u %.2t %.10M %.16R %.4C %S %e"'
+alias squ='squeue -o "%.18i %.10P %.50j %.10u %.2t %.10M %.16R %.4C %S %e" -u $USER'
 function liveq {
 	watch -n 1 'squeue -o "%.18i %.10P %.50j %.10u %.2t %.10M %.16R %.4C %S %e" | tail -n $(($LINES-2))'
 }
