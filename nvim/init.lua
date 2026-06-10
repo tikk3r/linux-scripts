@@ -24,7 +24,10 @@ vim.opt.rtp:prepend(lazypath)
 require("lazy").setup("plugins")
 require("nvim-lastplace").setup {}
 
+vim.opt.background = "dark"
+
 vim.cmd [[colorscheme tokyonight-moon]]
+--vim.cmd [[colorscheme oxocarbon]]
 vim.cmd [[set number]]
 vim.cmd [[set relativenumber]]
 vim.cmd [[    autocmd BufRead * autocmd FileType <buffer> ++once
