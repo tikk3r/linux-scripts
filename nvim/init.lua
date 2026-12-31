@@ -1,4 +1,3 @@
---vim.opt.scrolloff = 26
 vim.opt.scrolloff = 10
 
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
@@ -39,17 +38,16 @@ vim.cmd [[xnoremap Y "+y]]
 --vim.cmd[[set clipboard=unnamedplus]]
 
 -- Setup language servers.
-local lspconfig = require('lspconfig')
-lspconfig.ruff.setup {
+vim.lsp.config("ruff", {
     init_options = {
         settings = {
             -- Any extra CLI arguments for `ruff` go here.
             args = { importStrategy = 'useBundled' },
         }
     }
-}
+})
 -- https://docs.google.com/spreadsheets/d/1Of-wqgZc4htqWn_V5QVPjQW5ozppDE4Chcm-EIS-gUY/edit?gid=0#gid=0
-lspconfig.pyright.setup {
+vim.lsp.config("pyright", {
     settings = {
         python = {
             venvPath = '/home/sweijen/anaconda3/',
@@ -64,18 +62,7 @@ lspconfig.pyright.setup {
             disableTaggedHints = true,
         },
     }
-}
-
---lspconfig.basedpyright.setup {
---    settings = {
---        basedpyright = {
---            openFilesOnly = true,
---            analysis = {
---                diagnosticMode = "openFilesOnly"
---            }
---        }
---    }
---}
+})
 
 vim.lsp.handlers['textDocument/publishDiagnostics'] = vim.lsp.with(vim.lsp.diagnostic.on_publish_diagnostics, {
     underline = true,
@@ -99,13 +86,14 @@ vim.api.nvim_create_autocmd("LspAttach", {
     desc = 'LSP: Disable hover capability from Ruff',
 })
 
-lspconfig.rust_analyzer.setup {
+vim.lsp.config("rust_analyzer", {
     -- Server-specific settings. See `:help lspconfig-setup`
     settings = {
         ['rust-analyzer'] = {},
     },
-}
-lspconfig.lua_ls.setup {
+})
+
+vim.lsp.config("lua_ls", {
     settings = {
         Lua = {
             diagnostics = {
@@ -113,7 +101,7 @@ lspconfig.lua_ls.setup {
             }
         }
     }
-}
+})
 
 -- Make line numbers more readable
 vim.api.nvim_set_hl(0, 'LineNrAbove', { fg = '#51B3EC', bold = true })
@@ -139,6 +127,7 @@ vim.keymap.set('n', ']d', vim.diagnostic.goto_next)
 vim.keymap.set('n', '<space>q', vim.diagnostic.setloclist)
 
 vim.keymap.set('n', '<a-I>', ":! isort " .. vim.fn.expand("%") .. "<cr><cr>")
+vim.keymap.set('n', '<a-r>', ":w | ! python -Wignore %<cr>")
 
 -- Use LspAttach autocommand to only map the following keys
 -- after the language server attaches to the current buffer
